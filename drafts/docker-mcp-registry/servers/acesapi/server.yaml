@@ -1,0 +1,26 @@
+name: acesapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - tennis
+    - statistics
+    - remote
+about:
+  title: AcesAPI
+  description: "tennis stats, schedules, standings and sportsbook market data as information (15 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://acesapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.acesapi.com/mcp
+  headers:
+    x-api-key: "${ACESAPI_API_KEY}"
+config:
+  description: "Get a free AcesAPI key (500 credits a month) at https://acesapi.com/signup and paste it here."
+  secrets:
+    - name: acesapi.api_key
+      env: ACESAPI_API_KEY
+      example: <YOUR_ACESAPI_API_KEY>

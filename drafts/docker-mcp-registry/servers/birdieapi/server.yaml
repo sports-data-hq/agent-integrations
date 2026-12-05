@@ -1,0 +1,26 @@
+name: birdieapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - golf
+    - statistics
+    - remote
+about:
+  title: BirdieAPI
+  description: "golf stats, schedules, standings and sportsbook market data as information (16 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://birdieapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.birdieapi.com/mcp
+  headers:
+    x-api-key: "${BIRDIEAPI_API_KEY}"
+config:
+  description: "Get a free BirdieAPI key (500 credits a month) at https://birdieapi.com/signup and paste it here."
+  secrets:
+    - name: birdieapi.api_key
+      env: BIRDIEAPI_API_KEY
+      example: <YOUR_BIRDIEAPI_API_KEY>

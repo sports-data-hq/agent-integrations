@@ -1,0 +1,26 @@
+name: fastballapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - mlb
+    - statistics
+    - remote
+about:
+  title: FastballAPI
+  description: "MLB stats, schedules, standings and sportsbook market data as information (26 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://fastballapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.fastballapi.com/mcp
+  headers:
+    x-api-key: "${FASTBALLAPI_API_KEY}"
+config:
+  description: "Get a free FastballAPI key (500 credits a month) at https://fastballapi.com/signup and paste it here."
+  secrets:
+    - name: fastballapi.api_key
+      env: FASTBALLAPI_API_KEY
+      example: <YOUR_FASTBALLAPI_API_KEY>

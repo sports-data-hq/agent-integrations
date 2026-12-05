@@ -1,0 +1,26 @@
+name: puckapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - nhl
+    - statistics
+    - remote
+about:
+  title: PuckAPI
+  description: "NHL stats, schedules, standings and sportsbook market data as information (32 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://puckapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.puckapi.com/mcp
+  headers:
+    x-api-key: "${PUCKAPI_API_KEY}"
+config:
+  description: "Get a free PuckAPI key (500 credits a month) at https://puckapi.com/signup and paste it here."
+  secrets:
+    - name: puckapi.api_key
+      env: PUCKAPI_API_KEY
+      example: <YOUR_PUCKAPI_API_KEY>

@@ -1,0 +1,26 @@
+name: endzoneapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - nfl
+    - statistics
+    - remote
+about:
+  title: EndzoneAPI
+  description: "NFL stats, schedules, standings and sportsbook market data as information (33 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://endzoneapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.endzoneapi.com/mcp
+  headers:
+    x-api-key: "${ENDZONEAPI_API_KEY}"
+config:
+  description: "Get a free EndzoneAPI key (500 credits a month) at https://endzoneapi.com/signup and paste it here."
+  secrets:
+    - name: endzoneapi.api_key
+      env: ENDZONEAPI_API_KEY
+      example: <YOUR_ENDZONEAPI_API_KEY>

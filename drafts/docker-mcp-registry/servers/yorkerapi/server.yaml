@@ -1,0 +1,26 @@
+name: yorkerapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - cricket
+    - statistics
+    - remote
+about:
+  title: YorkerAPI
+  description: "cricket stats, schedules, standings and sportsbook market data as information (19 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://yorkerapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.yorkerapi.com/mcp
+  headers:
+    x-api-key: "${YORKERAPI_API_KEY}"
+config:
+  description: "Get a free YorkerAPI key (500 credits a month) at https://yorkerapi.com/signup and paste it here."
+  secrets:
+    - name: yorkerapi.api_key
+      env: YORKERAPI_API_KEY
+      example: <YOUR_YORKERAPI_API_KEY>

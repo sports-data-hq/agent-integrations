@@ -1,0 +1,26 @@
+name: fighterapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - mma
+    - statistics
+    - remote
+about:
+  title: FighterAPI
+  description: "UFC and MMA stats, schedules, standings and sportsbook market data as information (12 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://fighterapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.fighterapi.com/mcp
+  headers:
+    x-api-key: "${FIGHTERAPI_API_KEY}"
+config:
+  description: "Get a free FighterAPI key (500 credits a month) at https://fighterapi.com/signup and paste it here."
+  secrets:
+    - name: fighterapi.api_key
+      env: FIGHTERAPI_API_KEY
+      example: <YOUR_FIGHTERAPI_API_KEY>

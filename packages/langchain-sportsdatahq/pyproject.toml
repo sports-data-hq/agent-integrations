@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-sportsdatahq"
+version = "0.1.0"
+description = "LangChain tools for SportsDataHQ: schedules, standings, game and player stats, game probabilities and prop history for NBA, NFL, NHL, MLB, soccer, tennis, golf, MMA and cricket."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SportsDataHQ", email = "support@sportsdatahq.com" }]
+keywords = ["langchain", "sports-data", "agents", "tools", "nba", "nfl", "nhl", "mlb", "soccer", "sportsdatahq"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "langchain-core>=0.3.0,<2.0.0",
+  "sportsdatahq>=0.1.0",
+]
+
+[project.optional-dependencies]
+mcp = ["langchain-mcp-adapters>=0.1.0"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://sportsdatahq.com/"
+Documentation = "https://sportsdatahq.com/docs"
+Repository = "https://github.com/sports-data-hq/agent-integrations"
+"Get a free key" = "https://app.sportsdatahq.com/signup"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_sportsdatahq"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls the real API and spends credits; needs SDHQ_LIVE_KEY and SDHQ_LIVE_SPORT"]
+addopts = "-m 'not live'"

@@ -1,0 +1,26 @@
+name: strikerapi
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: data
+  tags:
+    - sports
+    - soccer
+    - statistics
+    - remote
+about:
+  title: StrikerAPI
+  description: "soccer stats, schedules, standings and sportsbook market data as information (31 tools). Data only: no picks, stakes or sportsbook links. Free key, 500 credits a month."
+  icon: https://strikerapi.com/brand-icon.png
+remote:
+  transport_type: streamable-http
+  url: https://mcp.strikerapi.com/mcp
+  headers:
+    x-api-key: "${STRIKERAPI_API_KEY}"
+config:
+  description: "Get a free StrikerAPI key (500 credits a month) at https://strikerapi.com/signup and paste it here."
+  secrets:
+    - name: strikerapi.api_key
+      env: STRIKERAPI_API_KEY
+      example: <YOUR_STRIKERAPI_API_KEY>
