@@ -8,6 +8,9 @@ Tool integrations that put [SportsDataHQ](https://sportsdatahq.com/) sports data
 | `packages/llama-index-tools-sportsdatahq` | LlamaIndex `BaseToolSpec`, same tools, with [runnable examples](packages/llama-index-tools-sportsdatahq/examples) |
 | `examples/crewai` | CrewAI crews using the LangChain tools or a hosted MCP server |
 | `examples/langchain` | Loading a hosted MCP server with `langchain-mcp-adapters` |
+| `examples/openai-agents` | OpenAI Agents SDK (`MCPServerStreamableHttp`) and the Responses API remote MCP tool |
+| `examples/vercel-ai-sdk` | Vercel AI SDK: `createMCPClient` with `generateText`, and a Next.js chat route with `streamText` |
+| `examples/n8n` | n8n: importable HTTP Request workflow, community node and AI Agent with the MCP Client Tool |
 | `drafts/docker-mcp-registry` | Docker MCP Catalog entries for the nine hosted servers (draft) |
 | `scripts/build_tool_specs.py` | Builds each package's `_specs.py` from the OpenAPI documents |
 | `scripts/readme_tables.py` | Prints the tool and credit table used in the package READMEs |
