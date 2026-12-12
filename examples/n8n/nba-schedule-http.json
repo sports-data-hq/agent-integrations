@@ -1,0 +1,100 @@
+{
+  "name": "SportsDataHQ: NBA schedule, one item per game",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "7d3f1c2a-1b4e-4c55-9a10-000000000001",
+      "name": "Every day at 10:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sportsdatahq.com/v1/nba/get_schedule",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "YOUR_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {}
+      },
+      "id": "7d3f1c2a-1b4e-4c55-9a10-000000000002",
+      "name": "NBA schedule (2 credits)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const data = $input.first().json.data || {};\nconst lists = Object.values(data).filter(Array.isArray);\nconst rows = lists.sort((a, b) => b.length - a.length)[0] || [];\nreturn rows.map((row) => ({ json: row }));"
+      },
+      "id": "7d3f1c2a-1b4e-4c55-9a10-000000000003",
+      "name": "One item per game",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 10:00": {
+      "main": [
+        [
+          {
+            "node": "NBA schedule (2 credits)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NBA schedule (2 credits)": {
+      "main": [
+        [
+          {
+            "node": "One item per game",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

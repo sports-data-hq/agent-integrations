@@ -1,0 +1,13 @@
+{
+  "name": "sportsdatahq-vercel-ai-sdk-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node check-connection.mjs",
+    "ask": "node ask.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/mcp": "^2.0.115",
+    "ai": "^7.1.5"
+  }
+}
